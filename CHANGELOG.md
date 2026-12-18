@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- README: troubleshooting for certificate, token and address errors
+
 ## 0.1.1
 
 - First version on npm: the package is now declared as public

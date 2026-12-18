@@ -6,7 +6,7 @@ CRM Zap is a Brazilian CRM with a shared WhatsApp inbox, a sales pipeline, a vis
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
-[Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Usage](#usage) · [Compatibility](#compatibility) · [Resources](#resources)
+[Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Usage](#usage) · [Troubleshooting](#troubleshooting) · [Compatibility](#compatibility) · [Resources](#resources)
 
 ## Installation
 
@@ -64,6 +64,12 @@ When an order changes status, CRM Zap sends both the event of that status and `o
 ### Example workflow
 
 [`examples/order-shipped-message.json`](examples/order-shipped-message.json) tells the customer on WhatsApp when the order is shipped. Import it in n8n and select your credential.
+
+## Troubleshooting
+
+- **`DEPTH_ZERO_SELF_SIGNED_CERT` in the credential test**: your n8n server reached an address that answers with a self-signed certificate. This is common when n8n and CRM Zap are in the same local network and a hosts file or local DNS skips the reverse proxy. Point the API hostname to the proxy that holds the valid certificate.
+- **"CRM Zap does not recognize this Connection Token"**: copy the token again from the WhatsApp connection. If you changed it in CRM Zap, update the credential too.
+- **"This address is not a CRM Zap API"**: check that the Base URL is the API address, without `/api/messages/send`.
 
 ## Compatibility
 

@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-crmzap",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n community node for CRM Zap: send WhatsApp messages, files and templates, check numbers and react to order events",
 	"license": "MIT",
 	"homepage": "https://crmzap.com.br/integracoes/",
