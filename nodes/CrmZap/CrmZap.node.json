@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-crmzap.crmZap",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/leonelborges/n8n-nodes-crmzap#credentials" }
+		],
+		"primaryDocumentation": [{ "url": "https://github.com/leonelborges/n8n-nodes-crmzap#readme" }]
+	}
+}

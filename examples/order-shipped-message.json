@@ -1,0 +1,45 @@
+{
+	"name": "Tell the customer on WhatsApp when the order is shipped",
+	"nodes": [
+		{
+			"id": "6d1f0c52-5b0e-4b7e-9a53-0c7f5d4f1a01",
+			"name": "Setup",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [-60, -260],
+			"parameters": {
+				"content": "## Order shipped message\nSends a WhatsApp message when an order is shipped in CRM Zap.\n\n1. Copy the production URL of the trigger\n2. In CRM Zap, open **Webhooks** and create one for the shipped event with that URL\n3. Select your CRM Zap credential in the second node\n4. Activate the workflow",
+				"height": 240,
+				"width": 460
+			}
+		},
+		{
+			"id": "6d1f0c52-5b0e-4b7e-9a53-0c7f5d4f1a02",
+			"name": "When order is shipped",
+			"type": "n8n-nodes-crmzap.crmZapTrigger",
+			"typeVersion": 1,
+			"position": [0, 40],
+			"parameters": { "events": ["order.shipped"], "verifySignature": false }
+		},
+		{
+			"id": "6d1f0c52-5b0e-4b7e-9a53-0c7f5d4f1a03",
+			"name": "Send shipping message",
+			"type": "n8n-nodes-crmzap.crmZap",
+			"typeVersion": 1,
+			"position": [240, 40],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendText",
+				"number": "={{ $json.data.customer.number }}",
+				"text": "=Olá, {{ $json.data.customer.name }}! Seu pedido #{{ $json.data.order.id }} saiu para entrega.",
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"When order is shipped": {
+			"main": [[{ "node": "Send shipping message", "type": "main", "index": 0 }]]
+		}
+	},
+	"settings": { "executionOrder": "v1" }
+}
