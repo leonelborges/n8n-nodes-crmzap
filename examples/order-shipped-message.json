@@ -31,7 +31,7 @@
 				"resource": "message",
 				"operation": "sendText",
 				"number": "={{ $json.data.customer.number }}",
-				"text": "=Olá, {{ $json.data.customer.name }}! Seu pedido #{{ $json.data.order.id }} saiu para entrega.",
+				"text": "=Hi, {{ $json.data.customer.name }}! Your order #{{ $json.data.order.id }} is on its way.",
 				"options": {}
 			}
 		}
